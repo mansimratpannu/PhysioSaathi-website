@@ -596,6 +596,41 @@ img,svg{max-width:100%}
  #download .dl2-h{max-width:16ch}
 }
 
+
+/* Footer all to the left, compact */
+#download .dl2-footer{text-align:left}
+#download .dl2-foot{display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:flex-start;gap:10px 56px;padding-top:8px;text-align:left}
+#download .dl2-foot>*{flex:0 1 auto;text-align:left}
+#download .dl2-foot h4{margin:0 0 3px;font-size:.88rem}
+#download .dl2-foot a{line-height:1.65;font-size:.85rem}
+#download .dl2-copy{display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;text-align:left;gap:2px;margin-top:8px;padding-top:0;font-size:.76rem}
+@media(max-width:720px){
+ #download .dl2-foot{display:flex;gap:8px 34px;padding-top:6px}
+ #download .dl2-foot a{line-height:1.6}
+ #download .dl2-copy{margin-top:6px}
+}
+
+
+/* QR ticket bottom-right, mint/green; footer left kept */
+#download .dl2-in{grid-template-columns:minmax(0,1fr)}
+#download .dl2-footer{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:18px clamp(20px,4vw,48px);text-align:left}
+#download .dl2-foot-left{min-width:0;text-align:left}
+#download .dl2-ticket{position:relative;justify-self:end;align-self:end;display:flex;align-items:stretch;background:linear-gradient(135deg,#d9f5e3 0%,#b9e8cd 58%,#9fdcba 100%);color:#07332a;border-radius:18px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+#download .dl2-ticket::before,#download .dl2-ticket::after{content:"";position:absolute;left:172px;width:18px;height:18px;border-radius:50%;background:#07332a;transform:translateX(-50%);z-index:2}
+#download .dl2-ticket::before{top:-9px}
+#download .dl2-ticket::after{bottom:-9px}
+#download .dl2-ticket-text{width:172px;padding:18px 10px 18px 20px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;font-weight:800;letter-spacing:.16em;font-size:.92rem;line-height:1.25;text-align:left}
+#download .dl2-ticket-text span:nth-child(2){text-align:center}
+#download .dl2-ticket-qr{width:132px;padding:12px 12px 12px 14px;border-left:2px dashed rgba(7,51,42,.28);display:flex;align-items:center}
+#download .dl2-ticket-qr svg{width:100%;height:auto;display:block;border-radius:8px}
+@media(max-width:720px){
+ #download .dl2-footer{grid-template-columns:minmax(0,1fr);gap:14px}
+ #download .dl2-ticket{justify-self:end}
+ #download .dl2-ticket::before,#download .dl2-ticket::after{left:138px}
+ #download .dl2-ticket-text{width:138px;padding:14px 8px 14px 16px;font-size:.78rem}
+ #download .dl2-ticket-qr{width:108px;padding:10px 10px 10px 12px}
+}
+
 /* Bigger showcase (approved) */
 .showcase{padding:3.4cqw 0 3cqw}
 .showcase h2{font-size:3.4cqw;line-height:1.05;margin-bottom:0}
@@ -631,19 +666,20 @@ img,svg{max-width:100%}
    <h2 class="dl2-h">Your Recovery Companion</h2>
    <a class="dl2-btn" href="https://github.com/mansimratpannu/PhysioSaathi/releases/download/latest-debug/PhysioSaathi-debug.apk">⬇ Download Android APK</a>
   </div>
-  <div class="dl2-qrbox" role="img" aria-label="QR code to download the Physio Saathi Android APK">
-   <svg xmlns="http://www.w3.org/2000/svg" class="segno" viewBox="0 0 258 258" width="258" height="258" role="img" aria-label="QR code to download Physio Saathi"><g transform="scale(6)"><path fill="#fff" d="M0 0h43v43h-43z"/><path class="qrline" stroke="#0b3d33" d="M1 1.5h7m1 0h1m3 0h1m5 0h1m1 0h3m2 0h1m4 0h1m3 0h7m-41 1h1m5 0h1m1 0h2m1 0h1m4 0h2m1 0h1m6 0h1m1 0h1m1 0h2m2 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m5 0h5m1 0h3m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m2 0h2m2 0h4m3 0h2m1 0h3m3 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m1 0h2m7 0h5m2 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m2 0h1m1 0h1m1 0h1m2 0h3m2 0h1m1 0h3m8 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-32 1h1m2 0h1m3 0h1m2 0h1m2 0h1m1 0h5m2 0h2m-33 1h1m2 0h6m1 0h8m5 0h2m3 0h2m1 0h1m1 0h1m2 0h1m1 0h3m-38 1h2m2 0h1m3 0h1m1 0h3m2 0h2m1 0h4m1 0h2m1 0h3m1 0h1m1 0h2m2 0h1m-40 1h1m2 0h1m1 0h2m5 0h1m1 0h1m2 0h1m3 0h1m1 0h1m1 0h6m2 0h1m4 0h1m-39 1h1m1 0h4m1 0h1m2 0h1m1 0h3m1 0h2m1 0h1m3 0h1m2 0h1m2 0h5m3 0h1m1 0h2m-40 1h1m1 0h1m1 0h2m2 0h1m2 0h2m1 0h2m2 0h1m2 0h1m4 0h2m3 0h1m1 0h2m3 0h1m-40 1h1m1 0h1m1 0h1m5 0h1m1 0h1m1 0h2m1 0h4m2 0h1m1 0h4m5 0h3m1 0h3m-41 1h2m1 0h2m1 0h3m2 0h3m3 0h1m1 0h3m3 0h3m2 0h2m1 0h2m2 0h1m2 0h1m-41 1h1m1 0h4m1 0h3m4 0h3m3 0h1m1 0h1m1 0h1m1 0h1m6 0h1m1 0h1m1 0h4m-40 1h1m4 0h3m1 0h1m1 0h1m2 0h3m2 0h1m1 0h4m1 0h1m4 0h2m3 0h1m-37 1h1m2 0h1m5 0h2m1 0h1m1 0h3m1 0h4m1 0h1m2 0h1m2 0h4m2 0h1m2 0h1m-39 1h4m1 0h1m1 0h2m4 0h1m2 0h3m2 0h4m1 0h6m2 0h2m3 0h1m-40 1h2m1 0h2m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m2 0h1m2 0h1m2 0h1m2 0h1m2 0h1m1 0h4m-34 1h1m2 0h6m3 0h2m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m1 0h7m-40 1h2m1 0h1m2 0h1m2 0h1m1 0h3m2 0h1m1 0h1m1 0h3m1 0h3m1 0h2m2 0h1m1 0h2m1 0h1m-39 1h2m1 0h2m1 0h1m2 0h2m2 0h1m1 0h1m1 0h1m3 0h5m1 0h4m6 0h1m-38 1h2m2 0h1m4 0h1m1 0h4m1 0h2m2 0h1m2 0h1m4 0h2m1 0h3m3 0h1m2 0h1m-39 1h1m2 0h3m2 0h2m4 0h1m2 0h1m3 0h2m7 0h1m1 0h2m1 0h1m2 0h1m-40 1h3m1 0h1m1 0h1m2 0h1m2 0h4m4 0h1m1 0h1m1 0h5m2 0h1m1 0h3m1 0h3m-40 1h1m1 0h5m1 0h1m4 0h2m2 0h2m5 0h1m1 0h2m1 0h5m1 0h2m2 0h1m-41 1h1m3 0h1m7 0h1m1 0h1m4 0h1m3 0h1m4 0h1m2 0h1m1 0h6m1 0h1m-40 1h1m2 0h4m2 0h2m4 0h1m2 0h2m1 0h1m1 0h2m5 0h1m3 0h1m1 0h1m1 0h2m-41 1h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m6 0h1m1 0h1m1 0h2m3 0h1m-37 1h2m1 0h1m2 0h1m2 0h2m2 0h1m2 0h3m1 0h2m1 0h3m1 0h3m1 0h1m1 0h1m2 0h3m1 0h1m-41 1h2m5 0h1m1 0h2m7 0h1m3 0h2m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m1 0h3m-41 1h3m1 0h5m1 0h3m1 0h1m1 0h2m2 0h1m2 0h1m2 0h15m-33 1h1m5 0h1m1 0h4m2 0h2m3 0h1m1 0h2m1 0h1m3 0h2m-38 1h7m1 0h2m3 0h3m4 0h2m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m1 0h2m-38 1h1m5 0h1m1 0h2m1 0h1m2 0h2m2 0h2m2 0h1m1 0h1m1 0h2m1 0h1m1 0h2m3 0h2m-38 1h1m1 0h3m1 0h1m1 0h3m2 0h1m3 0h1m1 0h5m2 0h1m1 0h1m2 0h7m1 0h2m-41 1h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1m4 0h1m1 0h4m1 0h2m3 0h1m1 0h1m2 0h1m-41 1h1m1 0h3m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m4 0h1m4 0h2m1 0h2m3 0h1m-41 1h1m5 0h1m2 0h2m1 0h3m2 0h1m1 0h2m3 0h1m2 0h2m1 0h1m2 0h2m1 0h3m1 0h1m-41 1h7m1 0h1m1 0h2m3 0h1m4 0h1m1 0h4m1 0h1m4 0h1m3 0h1"/></g></svg>
-   <p>Scan to download</p>
-   <small>Point your phone camera at the code</small>
-  </div>
- </div>
+</div>
  <footer class="dl2-footer">
+  <div class="dl2-foot-left">
   <div class="dl2-foot">
    <nav aria-label="Footer"><h4>Explore</h4><a href="#home">Home</a><a href="#about">About</a><a href="#features">Features</a></nav>
    <div><h4>Legal</h4><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms and Conditions</a></div>
    <div><h4>Contact</h4><a href="mailto:kmansimrat16@gmail.com">kmansimrat16@gmail.com</a></div>
   </div>
   <div class="dl2-copy"><span>© 2026 Physio Saathi. All rights reserved.</span><span>Supports your doctor's plan — it does not replace your doctor or physiotherapist.</span></div>
+  </div>
+  <div class="dl2-ticket" role="img" aria-label="QR code to download the Physio Saathi Android APK">
+   <div class="dl2-ticket-text"><span>SCAN THE QR</span><span>TO</span><span>DOWNLOAD</span></div>
+   <div class="dl2-ticket-qr"><svg xmlns="http://www.w3.org/2000/svg" class="segno" viewBox="0 0 258 258" width="258" height="258" role="img" aria-label="QR code to download Physio Saathi"><g transform="scale(6)"><path fill="#fff" d="M0 0h43v43h-43z"/><path class="qrline" stroke="#0b3d33" d="M1 1.5h7m1 0h1m3 0h1m5 0h1m1 0h3m2 0h1m4 0h1m3 0h7m-41 1h1m5 0h1m1 0h2m1 0h1m4 0h2m1 0h1m6 0h1m1 0h1m1 0h2m2 0h1m5 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m5 0h5m1 0h3m2 0h1m1 0h2m1 0h1m1 0h1m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m2 0h2m2 0h4m3 0h2m1 0h3m3 0h1m1 0h2m1 0h1m1 0h3m1 0h1m-41 1h1m1 0h3m1 0h1m1 0h1m2 0h2m1 0h3m1 0h2m7 0h5m2 0h1m1 0h3m1 0h1m-41 1h1m5 0h1m2 0h1m1 0h1m1 0h1m2 0h3m2 0h1m1 0h3m8 0h1m5 0h1m-41 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-32 1h1m2 0h1m3 0h1m2 0h1m2 0h1m1 0h5m2 0h2m-33 1h1m2 0h6m1 0h8m5 0h2m3 0h2m1 0h1m1 0h1m2 0h1m1 0h3m-38 1h2m2 0h1m3 0h1m1 0h3m2 0h2m1 0h4m1 0h2m1 0h3m1 0h1m1 0h2m2 0h1m-40 1h1m2 0h1m1 0h2m5 0h1m1 0h1m2 0h1m3 0h1m1 0h1m1 0h6m2 0h1m4 0h1m-39 1h1m1 0h4m1 0h1m2 0h1m1 0h3m1 0h2m1 0h1m3 0h1m2 0h1m2 0h5m3 0h1m1 0h2m-40 1h1m1 0h1m1 0h2m2 0h1m2 0h2m1 0h2m2 0h1m2 0h1m4 0h2m3 0h1m1 0h2m3 0h1m-40 1h1m1 0h1m1 0h1m5 0h1m1 0h1m1 0h2m1 0h4m2 0h1m1 0h4m5 0h3m1 0h3m-41 1h2m1 0h2m1 0h3m2 0h3m3 0h1m1 0h3m3 0h3m2 0h2m1 0h2m2 0h1m2 0h1m-41 1h1m1 0h4m1 0h3m4 0h3m3 0h1m1 0h1m1 0h1m1 0h1m6 0h1m1 0h1m1 0h4m-40 1h1m4 0h3m1 0h1m1 0h1m2 0h3m2 0h1m1 0h4m1 0h1m4 0h2m3 0h1m-37 1h1m2 0h1m5 0h2m1 0h1m1 0h3m1 0h4m1 0h1m2 0h1m2 0h4m2 0h1m2 0h1m-39 1h4m1 0h1m1 0h2m4 0h1m2 0h3m2 0h4m1 0h6m2 0h2m3 0h1m-40 1h2m1 0h2m1 0h3m1 0h1m1 0h1m1 0h1m3 0h1m2 0h1m2 0h1m2 0h1m2 0h1m2 0h1m1 0h4m-34 1h1m2 0h6m3 0h2m1 0h2m1 0h1m1 0h1m1 0h3m1 0h1m1 0h7m-40 1h2m1 0h1m2 0h1m2 0h1m1 0h3m2 0h1m1 0h1m1 0h3m1 0h3m1 0h2m2 0h1m1 0h2m1 0h1m-39 1h2m1 0h2m1 0h1m2 0h2m2 0h1m1 0h1m1 0h1m3 0h5m1 0h4m6 0h1m-38 1h2m2 0h1m4 0h1m1 0h4m1 0h2m2 0h1m2 0h1m4 0h2m1 0h3m3 0h1m2 0h1m-39 1h1m2 0h3m2 0h2m4 0h1m2 0h1m3 0h2m7 0h1m1 0h2m1 0h1m2 0h1m-40 1h3m1 0h1m1 0h1m2 0h1m2 0h4m4 0h1m1 0h1m1 0h5m2 0h1m1 0h3m1 0h3m-40 1h1m1 0h5m1 0h1m4 0h2m2 0h2m5 0h1m1 0h2m1 0h5m1 0h2m2 0h1m-41 1h1m3 0h1m7 0h1m1 0h1m4 0h1m3 0h1m4 0h1m2 0h1m1 0h6m1 0h1m-40 1h1m2 0h4m2 0h2m4 0h1m2 0h2m1 0h1m1 0h2m5 0h1m3 0h1m1 0h1m1 0h2m-41 1h2m1 0h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m2 0h1m2 0h1m6 0h1m1 0h1m1 0h2m3 0h1m-37 1h2m1 0h1m2 0h1m2 0h2m2 0h1m2 0h3m1 0h2m1 0h3m1 0h3m1 0h1m1 0h1m2 0h3m1 0h1m-41 1h2m5 0h1m1 0h2m7 0h1m3 0h2m1 0h1m2 0h1m1 0h3m1 0h1m1 0h1m1 0h3m-41 1h3m1 0h5m1 0h3m1 0h1m1 0h2m2 0h1m2 0h1m2 0h15m-33 1h1m5 0h1m1 0h4m2 0h2m3 0h1m1 0h2m1 0h1m3 0h2m-38 1h7m1 0h2m3 0h3m4 0h2m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m1 0h2m-38 1h1m5 0h1m1 0h2m1 0h1m2 0h2m2 0h2m2 0h1m1 0h1m1 0h2m1 0h1m1 0h2m3 0h2m-38 1h1m1 0h3m1 0h1m1 0h3m2 0h1m3 0h1m1 0h5m2 0h1m1 0h1m2 0h7m1 0h2m-41 1h1m1 0h3m1 0h1m1 0h2m3 0h1m1 0h1m2 0h1m4 0h1m1 0h4m1 0h2m3 0h1m1 0h1m2 0h1m-41 1h1m1 0h3m1 0h1m2 0h2m1 0h2m1 0h1m1 0h1m1 0h1m1 0h2m4 0h1m4 0h2m1 0h2m3 0h1m-41 1h1m5 0h1m2 0h2m1 0h3m2 0h1m1 0h2m3 0h1m2 0h2m1 0h1m2 0h2m1 0h3m1 0h1m-41 1h7m1 0h1m1 0h2m3 0h1m4 0h1m1 0h4m1 0h1m4 0h1m3 0h1"/></g></svg></div>
+  </div>
  </footer>
 </section>
 </main>

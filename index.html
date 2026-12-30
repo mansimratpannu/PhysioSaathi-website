@@ -522,17 +522,17 @@ img,svg{max-width:100%}
 .nav-wrap .links a{text-decoration:none;font-size:.82rem;font-weight:500;color:#5f7269;padding:6px 13px;border-radius:999px;transition:color .2s,background .2s;white-space:nowrap}
 .nav-wrap .links a:hover{color:var(--deep);background:rgba(255,255,255,.65)}
 .nav-wrap .links a.active{color:var(--ink);font-weight:600}
-.nav-wrap .download{justify-self:end;text-decoration:none;background:var(--deep);color:#fff;font-size:.82rem;font-weight:600;padding:9px 20px;border-radius:999px;white-space:nowrap;transition:background .25s,transform .25s}
-.nav-wrap .download:hover{background:var(--deep2);transform:translateY(-1px)}
+.nav-wrap .nav>.nav-download{grid-column:3;justify-self:end;margin:0;text-decoration:none;background:var(--deep);color:#fff;font-size:.82rem;font-weight:600;padding:9px 20px;border-radius:999px;white-space:nowrap;transition:background .25s,transform .25s}
+.nav-wrap .nav-download:hover{background:var(--deep2);transform:translateY(-1px)}
 .nav-wrap .burger{display:none;justify-self:end;background:rgba(255,255,255,.75);border:1px solid rgba(255,255,255,.8);border-radius:999px;width:36px;height:36px;min-height:0;margin:0;padding:0;cursor:pointer;color:var(--deep);place-items:center;font-size:0}
 .nav-wrap .burger span{display:block;width:15px;height:1.5px;background:var(--deep);border-radius:2px;margin:2.5px auto}
 .nav-wrap .mobile-menu{display:none;margin:8px 2px 0;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.7);border-radius:20px;box-shadow:0 12px 32px rgba(11,61,51,.10);padding:8px;backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5)}
 .nav-wrap .mobile-menu.open{display:block}
 .nav-wrap .mobile-menu a{display:block;text-decoration:none;font-size:.86rem;font-weight:500;color:var(--muted);padding:9px 12px;border-radius:10px}
 .nav-wrap .mobile-menu a:hover{background:rgba(255,255,255,.7);color:var(--deep)}
-.nav-wrap .mobile-menu a.download{background:var(--deep);color:#fff;text-align:center;border-radius:999px;margin-top:6px;padding:10px 12px}
+.nav-wrap .mobile-menu a.nav-download{background:var(--deep);color:#fff;text-align:center;border-radius:999px;margin-top:6px;padding:10px 12px}
 @media(max-width:900px){
- .nav-wrap .links,.nav-wrap .nav>.download{display:none}
+ .nav-wrap .links,.nav-wrap .nav>.nav-download{display:none}
  .nav-wrap .nav{grid-template-columns:1fr auto;padding-left:14px}
  .nav-wrap .burger{display:grid}
 }
@@ -554,14 +554,14 @@ img,svg{max-width:100%}
    <a href="#about">About</a>
    <a href="#features">Features</a>
   </nav>
-  <a class="download" href="https://github.com/mansimratpannu/PhysioSaathi/releases/download/latest-debug/PhysioSaathi-debug.apk">Download</a>
+  <a class="nav-download" href="https://github.com/mansimratpannu/PhysioSaathi/releases/download/latest-debug/PhysioSaathi-debug.apk">Download</a>
   <button class="burger" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
  </header>
  <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile">
   <a href="#home">Home</a>
   <a href="#about">About</a>
   <a href="#features">Features</a>
-  <a class="download" href="https://github.com/mansimratpannu/PhysioSaathi/releases/download/latest-debug/PhysioSaathi-debug.apk">Download</a>
+  <a class="nav-download" href="https://github.com/mansimratpannu/PhysioSaathi/releases/download/latest-debug/PhysioSaathi-debug.apk">Download</a>
  </nav>
 </div>
 

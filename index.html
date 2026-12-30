@@ -1426,5 +1426,51 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
  .show-phones .phone{transition:none}
 }
 </style>
+
+<style>/* PHONE: bigger animated Experience carousel; all 5 screens reachable; desktop unchanged */
+@media(max-width:720px){
+ .showcase{padding:44px calc(76px + env(safe-area-inset-right)) 36px 16px}
+ .showcase h2{font-size:clamp(1.9rem,8.4vw,2.35rem);line-height:1.05}
+ .show-phones{display:flex;justify-content:flex-start;align-items:flex-start;gap:3vw;width:100%;margin-top:30px;padding:10px calc(50% - min(29vw,135px)) 16px;box-sizing:border-box;transform:translateX(calc(var(--show-x,0px) - 46px))!important;transition:transform .65s cubic-bezier(.22,1,.36,1);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+ .show-phones.is-dragging{transition:none;cursor:grabbing}
+ .show-phones .phone{display:block!important;visibility:visible!important;width:min(58vw,270px)!important;max-width:270px;min-width:0;flex:none;margin:0!important;padding:6px;border-radius:28px;opacity:.5!important;transform:scale(.9);transition:transform .65s cubic-bezier(.22,1,.36,1),opacity .45s ease,box-shadow .45s ease;box-shadow:0 20px 46px rgba(0,0,0,.34)}
+ .show-phones .phone img{width:100%;height:auto;display:block;border-radius:23px;pointer-events:none;-webkit-user-drag:none}
+ .show-phones .phone.is-before{transform:scale(.9) rotate(-2.5deg) translateY(10px);z-index:2}
+ .show-phones .phone.is-after{transform:scale(.9) rotate(2.5deg) translateY(10px);z-index:2}
+ .show-phones .phone.is-active{opacity:1!important;transform:scale(1) rotate(0);z-index:5;box-shadow:0 28px 60px rgba(0,0,0,.42)}
+ .show-phones .phone.is-active img{animation:showFloat 4.5s ease-in-out infinite}
+ .show-phones .phone:hover{transform:scale(.93) rotate(0)}
+ .show-phones .phone.is-active:hover{transform:scale(1.02) rotate(0)}
+ @keyframes showFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+ .show-dots{display:flex!important;justify-content:center;gap:6px;margin-top:14px;position:relative;z-index:6}
+ .show-dot{width:34px;height:34px}
+ .show-dot::before{width:8px;height:8px}
+ .show-dot[aria-current="true"]::before{width:26px}
+}
+@media(max-width:380px){
+ .showcase{padding:40px calc(72px + env(safe-area-inset-right)) 32px 12px}
+ .showcase h2{font-size:1.85rem}
+ .show-phones{margin-top:26px;padding-inline:calc(50% - 30vw);transform:translateX(calc(var(--show-x,0px) - 42px))!important}
+ .show-phones .phone{width:60vw!important;border-radius:25px;padding:5px}
+ .show-phones .phone img{border-radius:20px}
+}
+@media(max-width:720px) and (prefers-reduced-motion:reduce){
+ .show-phones,.show-phones .phone,.show-dot::before{transition:none}
+ .show-phones .phone.is-active img{animation:none}
+}
+</style>
+<script>/* Keep all five screens exposed to assistive tech; dots/arrows/swipe/hover reach each one. */
+(function(){
+ var mq=window.matchMedia('(max-width:720px)');
+ var phones=[].slice.call(document.querySelectorAll('.show-phones .phone'));
+ function expose(){if(mq.matches)phones.forEach(function(p){if(p.getAttribute('aria-hidden')!=='false')p.setAttribute('aria-hidden','false');});}
+ if('MutationObserver' in window){
+  var mo=new MutationObserver(expose);
+  phones.forEach(function(p){mo.observe(p,{attributes:true,attributeFilter:['aria-hidden','class']});});
+ }
+ if(mq.addEventListener)mq.addEventListener('change',function(){window.setTimeout(expose,0);});
+ window.setTimeout(expose,0);
+})();
+</script>
 </body>
 </html>

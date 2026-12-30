@@ -79,6 +79,25 @@ footer a:hover{color:#fff}
 }
 @media(prefers-reduced-motion:reduce){.nav-wrap *{transition:none!important}}
 </style>
+<style>/* PHONE ONLY: vertical pill icon nav (inspo image-6fc892a3) — desktop unchanged */
+.phone-rail{display:none}
+@media(max-width:720px){
+ /* plain logo at top (no pill); navigation moves to the vertical rail */
+ .nav-wrap{width:fit-content;max-width:calc(100vw - 20px)}
+ .nav-wrap .nav{grid-template-columns:auto;padding:6px 4px;background:transparent;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+ .nav-wrap .burger,.nav-wrap .mobile-menu{display:none!important}
+ .phone-rail{display:flex;flex-direction:column;align-items:center;gap:6px;position:fixed;right:max(10px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);z-index:60;width:58px;padding:10px 6px;border-radius:999px;background:linear-gradient(180deg,rgba(11,63,52,.88),rgba(7,51,42,.94));border:1px solid rgba(255,255,255,.28);box-shadow:0 16px 38px rgba(7,51,42,.32),inset 0 1px 0 rgba(255,255,255,.35);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5)}
+ .phone-rail a{display:grid;place-items:center;width:46px;height:46px;border-radius:999px;color:rgba(255,255,255,.78);text-decoration:none;transition:background .25s,color .25s,transform .25s;-webkit-tap-highlight-color:transparent}
+ .phone-rail a svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+ .phone-rail a:active{transform:scale(.94)}
+ .phone-rail a:focus-visible{outline:2px solid #b9e986;outline-offset:2px}
+ .phone-rail a.is-active{background:#fff;color:var(--deep);box-shadow:0 6px 16px rgba(0,0,0,.22)}
+ .phone-rail .rail-download{margin-top:8px;background:rgba(185,233,134,.18);color:#d8f7b8;box-shadow:inset 0 0 0 1px rgba(185,233,134,.45)}
+ .phone-rail .rail-download:active{background:#b9e986;color:var(--deep)}
+}
+@media(max-width:720px) and (prefers-reduced-motion:reduce){.phone-rail a{transition:none}}
+@media(max-width:720px){.nav-wrap .brand small{display:none}.nav-wrap{padding:8px 10px 4px}}
+</style>
 </head>
 <body>
 <div class="nav-wrap">
@@ -99,6 +118,12 @@ footer a:hover{color:#fff}
   <a class="nav-download" href="https://github.com/mansimratpannu/PhysioSaathi/releases/download/latest-debug/PhysioSaathi-debug.apk">Download</a>
  </nav>
 </div>
+<nav class="phone-rail" aria-label="Phone">
+ <a href="index.html#home" data-rail="home" aria-label="Home" title="Home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 9.5V20h11V9.5"/><path d="M10 20v-5h4v5"/></svg></a>
+ <a href="index.html#about" data-rail="about" aria-label="About" title="About"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20c1.4-3.4 4-5 7-5s5.6 1.6 7 5"/></svg></a>
+ <a href="index.html#features" data-rail="features" aria-label="Features" title="Features"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></a>
+ <a href="https://github.com/mansimratpannu/PhysioSaathi/releases/download/latest-debug/PhysioSaathi-debug.apk" class="rail-download" aria-label="Download Android APK" title="Download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg></a>
+</nav>
 <main class="legal">
 <h1>Privacy policy for Physio Saathi</h1>
 <div class="card">

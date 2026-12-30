@@ -179,6 +179,124 @@ footer a:hover{color:#fff}
  .foot{grid-template-columns:1fr}
  .showcase,.story,.download{border-radius:32px}
 }
+/* responsive refinement: tablet + phone */
+html,body{overflow-x:clip}
+img,svg{max-width:100%}
+.navlinks a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:1100px){.nav{gap:18px}.navlinks{gap:18px}.show-phones .phone{width:min(240px,24vw)}}
+@media(max-width:1020px){
+ section{padding:76px 0}
+ .wrap{width:min(1180px,calc(100% - 48px))}
+ .hero{padding:56px 0 32px}
+ .hero-grid{gap:36px}.hero .lede,.hero p.sub{max-width:62ch}
+ .phones{height:clamp(500px,72vw,620px)}
+ .split{gap:40px}
+ .shot-card{padding:36px}
+ .steps{grid-template-columns:repeat(3,1fr);gap:18px}
+ .steps::before{display:block}
+ .step{padding:30px 20px}
+ .audiences{grid-template-columns:repeat(3,1fr);gap:18px}
+ .aud .aud-shot{padding:26px 18px 0}.aud .aud-shot img{width:min(210px,100%)}
+ .aud .aud-body{padding:24px}
+ .showcase,.story,.download{margin-inline:10px}
+ .showcase{padding:76px 0}
+ .show-phones .phone{width:min(200px,25vw)}
+ .show-phones .phone:nth-child(n+2){margin-left:clamp(-64px,-6vw,-40px)}
+ .story-phones .phone{width:min(245px,38vw)}
+ .dl-grid{gap:40px}
+ .download .phone{width:min(285px,52vw)}
+ .logo-chip img{width:min(300px,62vw)}
+ .foot{gap:34px}
+}
+@media(max-width:900px){
+ .navlinks{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;align-items:stretch;padding:12px max(24px,env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom));gap:2px;box-shadow:var(--shadow)}
+ .navlinks.open{display:flex}
+ .navlinks a{padding:10px 6px;border-radius:12px}
+ .burger{display:grid;place-items:center;margin-left:auto;width:48px;height:48px;flex:none}
+ .nav .btn{margin-left:auto;padding:12px 20px;min-height:48px}
+ .burger{margin-left:0}
+ .audiences{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
+ .aud .aud-shot img{width:220px}
+ .steps{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
+ .steps::before{display:none}
+ .bento{gap:16px}
+ .card{padding:26px}.card .mini{margin:20px -26px -26px}
+}
+@media(max-width:720px){
+ section{padding:60px 0}
+ .wrap{width:calc(100% - 36px)}
+ .nav{padding:10px 0;gap:12px}
+ .brand{font-size:1.12rem;gap:10px}.brand .mark{width:42px;height:42px}
+ .nav .btn{display:none}.burger{margin-left:auto}
+ h1{font-size:clamp(2.15rem,10.5vw,2.9rem)}
+ h2{font-size:clamp(1.75rem,8vw,2.3rem)}
+ .lede{font-size:1.05rem}.hero p.sub{font-size:1.08rem;margin:18px 0 26px}
+ .hero{padding:44px 0 24px}
+ .hero-cta .btn{flex:1 1 100%;justify-content:center;min-height:54px;text-align:center}
+ .chips{gap:8px}.chip{padding:7px 13px;font-size:.86rem}
+ .phones{height:clamp(470px,132vw,540px);max-width:430px}
+ .phone{width:min(225px,58vw);border-radius:38px;padding:9px}
+ .phone img{border-radius:30px}
+ .phone.left{left:-8%;top:64px}.phone.right{right:-8%;top:64px}
+ .float-card{padding:11px 14px;font-size:.92rem;border-radius:16px;max-width:62%}
+ .fc1{left:0;bottom:44px}.fc2{right:0;top:8px}
+ .dot{width:34px;height:34px}
+ .split{gap:34px}
+ .shot-card{padding:30px 18px;border-radius:30px}
+ .shot-card .phone{width:min(270px,74vw)}
+ .bento{grid-template-columns:1fr;margin-top:36px}
+ .card.wide .mini{height:280px}.card.wide .mini img{width:72%}
+ .card .mini{height:280px}.card .mini img{width:72%}
+ .showcase{padding:64px 0;border-radius:32px;margin-inline:6px}
+ .show-phones{margin-top:44px}
+ .show-phones .phone{width:min(168px,42vw)}
+ .show-phones .phone:nth-child(3),.show-phones .phone:nth-child(4){margin-left:-13vw}
+ .show-tags{margin-top:42px;gap:9px}.show-tags span{padding:8px 15px;font-size:.92rem}
+ .story,.download{border-radius:32px;margin-inline:6px}
+ .story-phones .phone{width:min(205px,52vw)}
+ .story-phones .phone:last-child{margin-left:-16vw}
+ .quote{font-size:1.18rem}
+ .dl-actions{gap:18px}
+ .dl-actions .btn{width:100%;justify-content:center;min-height:56px}
+ .qr{width:168px;margin-inline:auto}
+ .download .phone{width:min(270px,72vw)}
+ .logo-chip{padding:14px 18px;max-width:100%}
+ .logo-chip img{width:min(280px,72vw)}
+ footer{padding:56px 0 calc(30px + env(safe-area-inset-bottom))}
+ .foot{gap:30px}
+ footer a{min-height:44px;display:flex;align-items:center;margin-bottom:2px}
+ .foot-logo{max-width:100%}.foot-logo img{width:min(240px,70vw)}
+ .copy{flex-direction:column;gap:8px}
+}
+@media(max-width:430px){
+ .wrap{width:calc(100% - 32px)}
+ .brand small{display:none}
+ .phones{height:500px}
+ .phone{width:min(215px,60vw)}
+ .phone.left{left:-13%}.phone.right{right:-13%}
+ .float-card{font-size:.86rem;padding:10px 12px}
+ .fc1{bottom:30px}
+ .card{padding:24px}.card .mini{margin:18px -24px -24px;height:260px}
+ .step{padding:30px 22px}
+ .aud .aud-body{padding:24px}
+ .show-phones .phone{width:44vw}
+}
+@media(max-width:380px){
+ h1{font-size:2.05rem}
+ .phones{height:470px}
+ .phone{width:205px}
+ .float-card small{display:none}
+ .qr{width:156px}
+}
+@media(min-width:721px) and (max-width:1020px) and (orientation:landscape){
+ .hero-grid{grid-template-columns:1.05fr .95fr}
+ .phones{height:560px}
+ .dl-grid{grid-template-columns:1.1fr .9fr}
+ .split{grid-template-columns:1fr 1fr}
+ .audiences{grid-template-columns:repeat(3,1fr);max-width:none}
+ .steps{grid-template-columns:repeat(3,1fr);max-width:none}
+ .steps::before{display:block}
+}
 </style>
 </head>
 <body>

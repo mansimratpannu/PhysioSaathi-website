@@ -494,6 +494,21 @@ img,svg{max-width:100%}
  #about .together h3{font-size:.88rem;margin-bottom:5px}
  #about .together-points li{font-size:.84rem}
 }
+
+/* About: big heading left, rest right; bullet points (approved preview) */
+#about .wrap{width:min(1180px,92%)}
+#about .split{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(28px,5vw,72px);align-items:start;text-align:left}
+#about .about-left h2{font-size:clamp(2.7rem,5.2vw,4.8rem);line-height:.98;letter-spacing:-.035em;font-weight:850;margin:0;max-width:9ch}
+#about .about-right{min-width:0;padding-top:8px}
+#about .about-right .lede{margin:0}
+#about .about-right .ticklist{margin-top:16px}
+#about .ticklist li{gap:10px}
+#about .ticklist .bullet{color:#0b6b4f;font-size:1.35rem;line-height:1;font-weight:900;flex:none;margin-top:1px}
+@media(max-width:720px){
+ #about .split{display:block}
+ #about .about-left h2{font-size:2.35rem;line-height:1.02;max-width:10ch;margin-bottom:16px}
+ #about .about-right{padding-top:0}
+}
 </style>
 </head>
 <body>
@@ -570,14 +585,14 @@ img,svg{max-width:100%}
 <section id="about">
  <div class="about-paper">
   <span class="pencil" aria-hidden="true"></span>
-  <div class="wrap split">
-   <div class="reveal">
-    <h2>Recovery deserves a companion.</h2>
+  <div class="wrap split reveal">
+   <div class="about-left"><h2>Recovery deserves a companion.</h2></div>
+   <div class="about-right">
     <p class="lede">Physiotherapy works when it happens every day — but remembering exercises, sets, medicines and progress on your own is hard. Physio Saathi keeps your whole routine in one calm place.</p>
     <div class="below"><ul class="ticklist">
-     <li><span class="tick">✓</span><span><b>Your doctor writes the plan.</b> Exercises, medicines and a note arrive on your phone and start by themselves — no guessing what to do today.</span></li>
-     <li><span class="tick">✓</span><span><b>The camera guides you.</b> Start an exercise with the camera, follow the steps and video, and check in with your pain score afterwards.</span></li>
-     <li><span class="tick">✓</span><span><b>Everyone stays in the loop.</b> Your doctor sees your progress, and family can follow along — look, but not change anything.</span></li>
+     <li><span class="bullet" aria-hidden="true">•</span><span><b>Your doctor writes the plan.</b> Exercises, medicines and a note arrive on your phone and start by themselves — no guessing what to do today.</span></li>
+     <li><span class="bullet" aria-hidden="true">•</span><span><b>The camera guides you.</b> Start an exercise with the camera, follow the steps and video, and check in with your pain score afterwards.</span></li>
+     <li><span class="bullet" aria-hidden="true">•</span><span><b>Everyone stays in the loop.</b> Your doctor sees your progress, and family can follow along — look, but not change anything.</span></li>
     </ul>
     <div class="together"><h3>Patients, doctors, family — together.</h3><ul class="together-points"><li><mark>Patient</mark> — Know exactly what to do today.</li><li><mark>Doctor</mark> — Write the plan, see the progress.</li><li><mark>Family</mark> — Support without hovering.</li></ul></div>
     </div>

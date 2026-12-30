@@ -1352,5 +1352,79 @@ document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
  ['home','about','features'].forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});
 })();
 </script>
+<style>/* PHONE ONLY — all 5 Experience screens visible; footer aligned in line;
+   download box beside, never overlapping, PHYSIOSAATHI writing. Desktop unchanged. */
+@media(max-width:720px){
+ /* Reserve the right-hand vertical rail space so it cannot cover screen 5 or the footer card. */
+ .showcase{width:100%;margin:0;padding:28px calc(76px + env(safe-area-inset-right)) 26px 16px;border-radius:24px 24px 0 0;overflow:hidden;box-sizing:border-box}
+ .showcase .wrap{width:100%;padding:0;box-sizing:border-box}
+ .showcase h2{font-size:clamp(1.4rem,6.4vw,1.8rem);line-height:1.08;margin:0;padding:0;text-wrap:balance}
+ /* All five screens in one row, fully inside the phone width — no carousel hiding/clipping. */
+ .show-phones{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;align-items:start;width:100%;margin:20px 0 0;padding:8px 0 10px;box-sizing:border-box;transform:none!important;cursor:default;touch-action:auto}
+ .show-phones .phone{display:block!important;visibility:visible!important;width:100%!important;max-width:none;min-width:0;margin:0!important;padding:3px;border-radius:14px;opacity:1!important;box-shadow:0 12px 28px rgba(0,0,0,.28)}
+ .show-phones .phone img{width:100%;height:auto;display:block;border-radius:11px;pointer-events:none;-webkit-user-drag:none}
+ .show-phones .phone:nth-child(1){transform:rotate(-4deg) translateY(6px);z-index:1}
+ .show-phones .phone:nth-child(2){transform:rotate(-2deg) translateY(2px);z-index:2}
+ .show-phones .phone:nth-child(3){transform:none;z-index:3}
+ .show-phones .phone:nth-child(4){transform:rotate(2deg) translateY(2px);z-index:2}
+ .show-phones .phone:nth-child(5){transform:rotate(4deg) translateY(6px);z-index:1}
+ .show-phones .phone:hover,.show-phones .phone.is-active:hover{transform:translateY(-2px) rotate(0);z-index:5}
+ .show-dots{display:none!important}
+
+ /* Footer: one shared left/right edge for columns, writing, card and copyright. */
+ #download.dl2{padding:22px calc(76px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) 16px;overflow:hidden;box-sizing:border-box}
+ #download.dl2 .dl2-top{width:100%}
+ #download.dl2 .dl2-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:18px;row-gap:16px;align-items:start;width:100%;max-width:none}
+ #download.dl2 .dl2-cols>div{min-width:0;align-self:start;text-align:left}
+ #download.dl2 .dl2-cols h3{font-size:.82rem;font-weight:500;line-height:1.15;letter-spacing:-.01em;margin:0 0 6px}
+ #download.dl2 .dl2-cols p,#download.dl2 .dl2-cols a{font-size:.66rem;font-weight:300;line-height:1.38;letter-spacing:0;margin:0;padding:0;overflow-wrap:anywhere}
+ #download.dl2 .dl2-cols a{display:block;min-height:0;width:auto}
+ #download.dl2 .dl2-cols p[style]{margin-top:4px!important}
+ /* Writing and download box are separate grid columns with a fixed gap: no overlap. */
+ #download.dl2 .dl2-lower{display:grid;grid-template-columns:minmax(0,1fr) clamp(104px,30vw,150px);column-gap:12px;row-gap:8px;align-items:stretch;width:100%;margin-top:16px}
+ #download.dl2 .dl2-left{display:contents}
+ #download.dl2 .dl2-giant{grid-column:1;grid-row:1;align-self:center;width:100%;max-width:100%;margin:0;overflow:hidden;line-height:1;letter-spacing:-.04em}
+ #download.dl2 .dl2-giant .line{display:flex;justify-content:flex-start;align-items:flex-end;line-height:.94;max-width:100%;white-space:nowrap}
+ #download.dl2 .dl2-giant .line+.line{margin-top:3px}
+ #download.dl2 .dl2-giant .line-physio{font-size:clamp(17px,6.3vw,32px)}
+ #download.dl2 .dl2-giant .line-saathi{font-size:clamp(30px,11.4vw,58px)}
+ #download.dl2 .dl2-download-block{grid-column:2;grid-row:1;align-self:stretch;display:block;width:100%;min-width:0;margin:0}
+ #download.dl2 .dl2-card{display:flex;flex-direction:column;align-items:center;justify-content:center;width:100%;height:100%;min-height:118px;margin:0;padding:10px 8px;border-radius:18px;text-align:center;box-sizing:border-box}
+ #download.dl2 .dl2-eyebrow{margin:0 0 8px;font-size:.5rem;letter-spacing:.24em;text-indent:.24em;white-space:nowrap}
+ #download.dl2 .dl2-btn2{width:100%;min-height:0;justify-content:space-between;padding:7px 6px 7px 9px;gap:3px;box-sizing:border-box}
+ #download.dl2 .dl2-btn2-text strong{font-size:.58rem;white-space:nowrap}
+ #download.dl2 .dl2-btn2-icon{width:15px;height:15px;flex-basis:15px;font-size:.58rem}
+ #download.dl2 .dl2-divider{display:none}
+ #download.dl2 .dl2-qrrow{margin-top:9px}
+ #download.dl2 .dl2-qrbox{width:58px;padding:5px;border-radius:11px}
+ #download.dl2 .dl2-copy{grid-column:1/-1;grid-row:2;width:100%;max-width:none;margin:2px 0 0;font-size:.58rem;line-height:1.35;text-align:left}
+}
+@media(max-width:720px) and (min-width:521px){
+ /* Wider phones/tablets: all four footer columns in one aligned line. */
+ #download.dl2 .dl2-cols{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:16px}
+ #download.dl2 .dl2-giant .line-physio{font-size:clamp(32px,7vw,52px)}
+ #download.dl2 .dl2-giant .line-saathi{font-size:clamp(58px,13vw,96px)}
+ #download.dl2 .dl2-card{min-height:150px}
+ #download.dl2 .dl2-qrbox{width:68px}
+}
+@media(max-width:380px){
+ .showcase{padding-right:calc(72px + env(safe-area-inset-right));padding-left:12px}
+ .show-phones{gap:4px}
+ .show-phones .phone{padding:2px;border-radius:12px}
+ .show-phones .phone img{border-radius:10px}
+ #download.dl2{padding-left:12px;padding-right:calc(72px + env(safe-area-inset-right))}
+ #download.dl2 .dl2-cols{column-gap:14px;row-gap:14px}
+ #download.dl2 .dl2-cols h3{font-size:.8rem}
+ #download.dl2 .dl2-cols p,#download.dl2 .dl2-cols a{font-size:.63rem}
+ #download.dl2 .dl2-lower{column-gap:10px}
+ #download.dl2 .dl2-giant .line-physio{font-size:5.5vw}
+ #download.dl2 .dl2-giant .line-saathi{font-size:9.9vw}
+ #download.dl2 .dl2-card{min-height:112px;padding:9px 7px}
+ #download.dl2 .dl2-qrbox{width:52px}
+}
+@media(max-width:720px) and (prefers-reduced-motion:reduce){
+ .show-phones .phone{transition:none}
+}
+</style>
 </body>
 </html>
